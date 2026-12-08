@@ -89,5 +89,10 @@ app.post('/add', async (c) => {
   return c.redirect('/')
 })
 // (9) the delete route goes here
-
+// DELETE
+app.post('/delete', async (c) => {
+  const body = await c.req.parseBody()
+  await sql`DELETE FROM sales WHERE sale_date = ${body.sale_date}`
+  return c.redirect('/')
+})
 export default app
